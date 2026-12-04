@@ -1,91 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>挑戰成功｜找碴小遊戲</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        body {
+            background: #231c15;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .game-stage {
+            position: relative;
+            width: min(100%, calc((100vh - 24px) * 16 / 9));
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+            container-type: inline-size;
+        }
+
+        .game-stage .stage-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-actions {
+            position: absolute;
+            left: 50%;
+            top: 56%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(10px, 2cqw, 24px);
+            width: 75%;
+        }
+
+        .game-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(8px, 1.3cqw, 15px) clamp(18px, 3cqw, 36px);
+            font-size: clamp(13px, 1.9cqw, 24px);
+            font-weight: 700;
+            border: 2px solid #fff5e1;
+            border-radius: 999px;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+        }
+
+        .game-btn-primary {
+            background: linear-gradient(180deg, #f39c42, #d46b1a);
+            color: #fff;
+        }
+
+        .game-btn-secondary {
+            background: rgba(255, 250, 240, 0.94);
+            color: #5a3416;
+        }
+    </style>
 </head>
-<style>
-    html,
-    body {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-    }
-
-    #popWindow {
-        width: 100%;
-        height: 95%;
-        z-index: 20;
-    }
-
-    #play-again {
-        position: absolute;
-        left: 40%;
-        top: 360px;
-        font-size: 24px;
-        z-index: 30;
-    }
-
-    #play-end {
-        position: absolute;
-        left: 52%;
-        top: 360px;
-        font-size: 24px;
-        z-index: 30;
-    }
-
-    .banner {
-        width: 100%;
-        height: 100%;
-        margin: auto;
-        left: 0%;
-        top: 0%;
-        position: fixed;
-
-    }
-
-    .bg {
-        width: 100%;
-        height: auto;
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -999;
-    }
-</style>
 
 <body>
-
-    <div class="banner">
-        <img class="bg" src="images/game/挑戰成功.jpg" alt="">
-
-        <div id="popWindow">
-            <button id="play-again">再玩一次</button>
-            <button id="play-end">回到首頁</button>
+    <main class="game-stage">
+        <img class="stage-bg" src="images/game/挑戰成功.webp" alt="挑戰成功">
+        <div class="game-actions">
+            <a class="game-btn game-btn-primary" href="game.html">再玩一次</a>
+            <a class="game-btn game-btn-secondary" href="index.html">回到首頁</a>
         </div>
-
-    </div>
-
-    <script src="js/jquery-3.6.0.min.js"></script>
-
-    <script>
-        $(function () {
-            $("#play-again").click(function () {
-                //$("#popWindow").hide();
-                //total = 3; //設定倒數120秒
-                //t = setInterval("countDown()", 1000);
-                location.href = "game.html";
-            })
-            $("#play-end").click(function () {
-                //$("#popWindow").hide();
-                location.href = "index.html";
-            })
-        })
-    </script>
-
+    </main>
 </body>
 
 </html>

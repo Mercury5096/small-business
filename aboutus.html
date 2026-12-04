@@ -1,433 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>關於我們</title>
+    <title>關於我們｜傳統移動小攤販</title>
+    <link rel="stylesheet" href="css/common.css">
     <style>
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-        }
-
-        .banner {
-            width: 100%;
-            height: 1000px;
-            margin: auto;
-            position: relative;
-
-        }
-
-        .bg {
-            width: 100%;
-            height: auto;
+        .wave {
             position: absolute;
-            top: 0;
-            left: 0;
-            z-index: -999;
+            z-index: 5;
+            pointer-events: none;
         }
 
-        .menu-box {
-            width: 97%;
-            top: 30px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            justify-content: flex-end;
-            z-index: 20;
-
-        }
-
-        .logo {
-            width: 25%;
-            left: 50px;
-            align-items: center;
-            position: relative;
-        }
-
-        .logo img {
-            width: 80%;
-            position: absolute;
-            top: 0;
-            left: 0%;
-            z-index: -11;
-        }
-
-        .menu-bar {
-            width: 15%;
-            display: flex;
-            align-items: center;
-            flex-direction: row;
-        }
-
-        .menu-bar img {
-            width: 80%;
-        }
-
-        .menu-barb {
-            width: 15%;
-            display: flex;
-            align-items: center;
-            flex-direction: row;
-        }
-
-        .menu-barb img {
-            width: 70%;
-        }
-
-
-        @keyframes move-x {
-            from {
-                left: 100%;
-                top: -100px;
-                transform: scale(1.0);
-            }
-
-            to {
-                left: 0%;
-                top: 3700px;
-                transform: scale(1.1);
-            }
-        }
-
-        @keyframes move-y {
-            from {
-                top: -100px;
-                transform: scale(1.0);
-            }
-
-            to {
-                top: 3700px;
-                transform: scale(1.3);
-            }
-            
-        }
-
-        @keyframes move-1 {
-            from {
-                left: 0%;
-                transform: scale(1.0);
-            }
-
-            to {
-                left: 100%;
-                transform: scale(1.1);
-            }
-        }
-
-        @keyframes move-2 {
-            from {
-                top: -100px;
-                transform: scale(1.0);
-            }
-
-            to {
-                top: 3700px;
-                transform: scale(1.3);
-            }
-            
-        }  
-
-
-        .leave {
+        .wave img {
             width: 100%;
-            height: 3000px;
-            top: -100px;
-            margin: auto;
+        }
+
+        .wave-0 { left: 10%; top: 6.8%;  width: 5.8%; }
+        .wave-1 { left: 5%;  top: 10.3%; width: 5.8%; }
+        .wave-2 { left: 50%; top: 92.3%; width: 3.9%; }
+        .wave-3 { left: 80%; top: 87.2%; width: 5.8%; }
+        .wave-4 { left: 70%; top: 94.0%; width: 5.8%; }
+        .wave-5 { left: 90%; top: 80.3%; width: 3.9%; }
+        .wave-6 { left: 30%; top: 95.7%; width: 5.8%; }
+        .wave-7 { left: 10%; top: 95.7%; width: 3.9%; }
+        .wave-8 { left: 25%; top: 16.4%; width: 3.9%; }
+
+        /* 飄落葉子動畫層（全程百分比座標，適應所有螢幕高度） */
+        .leaves-layer {
+            position: absolute;
+            inset: 0;
             overflow: hidden;
-            position: absolute;
+            pointer-events: none;
             z-index: 10;
-            
         }
 
-        .leavepic {
+        .leaf {
+            position: absolute;
+            top: -6%;
+        }
+
+        .leaf-1 {
             width: 5%;
-            position: absolute;
-            animation: move-x 20s infinite linear, move-y 20s infinite linear;
-
+            animation: leafFallLeft 22s infinite linear;
         }
 
-        .leave1 {
-            width: 100%;
-            height: 3000px;
-            top: -100px;
-            margin: auto;
-            overflow: hidden;
-            position: absolute;
-            z-index: 10;
-        }
-
-        .leave00pic {
+        .leaf-2 {
             width: 5%;
-            position: absolute;
-            animation: move-x 35s infinite linear, move-y 40s infinite linear;
+            animation: leafFallLeft 34s infinite linear 4s;
         }
 
-        .leave2 {
-            width: 100%;
-            height: 3385px;
-            top: -500px;
-            margin: auto;
-            overflow: hidden;
-            position: absolute;
-            z-index: 10;
+        .leaf-3 {
+            width: 3.5%;
+            animation: leafFallRight 26s infinite linear 2s;
         }
 
-        .leave12pic {
-            width: 3%;
-            position: absolute;
-            
-            animation: move-1 20s infinite linear, move-2 30s infinite linear;
-        }
-
-        .leave3 {
-            width: 100%;
-            height: 3690px;
-            top: -800px;
-            margin: auto;
-            overflow: hidden;
-            position: absolute;
-            z-index: 10;
-        }
-
-        .leave31pic {
+        .leaf-4 {
             width: 5%;
-            position: absolute;
-            animation: move-1 25s infinite linear, move-2 35s infinite linear;
+            animation: leafFallRight 32s infinite linear 8s;
         }
 
-        .c {
-            width: 150px;
-            height: 200px;
-            left: 10%;
-            top: 200px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
+        @keyframes leafFallLeft {
+            from { left: 102%; top: -5%; transform: scale(1) rotate(0deg); }
+            to   { left: -8%;  top: 104%; transform: scale(1.2) rotate(180deg); }
         }
 
-        .c1 {
-            width: 150px;
-            height: 200px;
-            left: 5%;
-            top: 300px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .c2 {
-            width: 150px;
-            height: 200px;
-            left: 50%;
-            top: 2700px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .c3 {
-            width: 150px;
-            height: 100px;
-            left: 80%;
-            top: 2550px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .c4 {
-            width: 150px;
-            height: 100px;
-            left: 70%;
-            top: 2750px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .c5 {
-            width: 150px;
-            height: 100px;
-            left: 90%;
-            top: 2350px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .c6 {
-            width: 150px;
-            height: 100px;
-            left: 30%;
-            top: 2800px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .c7 {
-            width: 150px;
-            height: 100px;
-            left: 10%;
-            top: 2800px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .c8 {
-            width: 150px;
-            height: 200px;
-            left: 25%;
-            top: 480px;
-            margin: auto;
-            position: absolute;
-            z-index: 5;
-        }
-
-        .jq-goTop {
-            width: 100px;
-            height: 100px;
-            display: flex;
-            align-items: center;
-            position: fixed;
-            left: 95%;
-            top: 100px;
-            z-index: 10;
-
-        }
-
-
-        .jq-goTop-img {
-            width: 100%;
-        }
-
-        #audio-01 {
-            width: 100px;
-            height: 100px;
-            display: flex;
-            align-items: center;
-            position: fixed;
-            left: 96.5%;
-            top: 30px;
-            z-index: 30;
-
+        @keyframes leafFallRight {
+            from { left: -8%;  top: -5%; transform: scale(1) rotate(0deg); }
+            to   { left: 102%; top: 104%; transform: scale(1.25) rotate(-180deg); }
         }
     </style>
-
-
 </head>
 
 <body>
-    <a id="audio-01"><img src="images/聲音按鈕-01.png" style=" width: 50%;" id="music_btn"></a>
-    <audio id="music" src="sound/Index_Music091622.mp3" loop></audio>
-
-
-    <div class="leave">
-        <img class="leavepic" src="images/無字Apng/葉.png" alt="">
+    <!-- 手機漢堡選單 -->
+    <button type="button" id="navToggle" class="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+        <nav class="mobile-nav-panel" aria-label="主導覽選單">
+            <a href="index.html">首頁</a>
+            <a href="booth.html">攤位介紹</a>
+            <a href="qiyuan.html">起源</a>
+            <a href="jietou.html">街頭採訪</a>
+            <a href="aboutus.html" class="is-active">關於我們</a>
+            <a href="game0.html">找碴小遊戲</a>
+        </nav>
     </div>
 
-    <div class="leave1">
-        <img class="leave00pic" src="images/無字Apng/葉2.png" alt="">
+    <!-- 右上固定工具：背景音樂 + 回頂部 -->
+    <div class="floating-tools">
+        <button type="button" id="audioToggle" class="tool-btn" aria-label="開啟背景音樂">
+            <img id="musicBtnImg" src="images/聲音按鈕-01.webp" alt="音樂開關">
+        </button>
+        <button type="button" id="goTopBtn" class="tool-btn go-top-hidden" aria-label="回到頂部">
+            <img src="images/side_button2.webp" alt="回到頂部">
+        </button>
     </div>
+    <audio id="bgMusic" src="sound/Index_Music091622.mp3" loop></audio>
 
-    <div class="leave2">
-        <img class="leave12pic" src="images/無字Apng/葉.png" alt="">
-    </div>
+    <!-- 等比例舞台容器 -->
+    <main class="stage">
+        <img class="stage-bg" src="images/關於我們.webp" alt="關於我們插畫背景">
 
-    <div class="leave3">
-        <img class="leave31pic" src="images/無字Apng/葉2.png" alt="">
-    </div>
+        <header class="site-header">
+            <a class="site-logo" href="index.html">
+                <img src="images/logo.webp" alt="網站 Logo">
+            </a>
+            <nav class="site-nav" aria-label="主導覽列">
+                <a class="nav-compact" href="index.html"><img src="images/nav-index.webp" alt="首頁"></a>
+                <a class="nav-compact" href="qiyuan.html"><img src="images/nav-qiyuan.webp" alt="起源"></a>
+                <a href="jietou.html"><img src="images/nav-jietou.webp" alt="街頭採訪"></a>
+                <a class="is-active" href="aboutus.html"><img src="images/nav-aboutus.webp" alt="關於我們"></a>
+            </nav>
+        </header>
 
-    <div class="c">
-        <img src="images/無字Apng/A浪an.png" alt=""style="width: 60%;">
-    </div>
+        <!-- 浪花裝飾 -->
+        <div class="wave wave-0"><img src="images/無字Apng/A浪an.png" alt=""></div>
+        <div class="wave wave-1"><img src="images/無字Apng/B浪an.png" alt=""></div>
+        <div class="wave wave-2"><img src="images/無字Apng/A浪an.png" alt=""></div>
+        <div class="wave wave-3"><img src="images/無字Apng/B浪an.png" alt=""></div>
+        <div class="wave wave-4"><img src="images/無字Apng/A浪an.png" alt=""></div>
+        <div class="wave wave-5"><img src="images/無字Apng/B浪an.png" alt=""></div>
+        <div class="wave wave-6"><img src="images/無字Apng/A浪an.png" alt=""></div>
+        <div class="wave wave-7"><img src="images/無字Apng/A浪an.png" alt=""></div>
+        <div class="wave wave-8"><img src="images/無字Apng/A浪an.png" alt=""></div>
 
-    <div class="c1">
-        <img src="images/無字Apng/B浪an.png" alt=""style="width: 60%;">
-    </div>
-
-    <div class="c2">
-        <img src="images/無字Apng/A浪an.png" alt=""style="width: 40%;">
-    </div>
-
-    <div class="c3">
-        <img src="images/無字Apng/B浪an.png" alt=""style="width: 60%;">
-    </div>
-
-    <div class="c4">
-        <img src="images/無字Apng/A浪an.png" alt=""style="width: 60%;">
-    </div>
-
-    <div class="c5">
-        <img src="images/無字Apng/B浪an.png" alt=""style="width: 40%;">
-    </div>
-
-    <div class="c6">
-        <img src="images/無字Apng/A浪an.png" alt=""style="width: 60%;">
-    </div>
-
-    <div class="c7">
-        <img src="images/無字Apng/A浪an.png" alt=""style="width: 40%;">
-    </div>
-
-    <div class="c8">
-        <img src="images/無字Apng/A浪an.png" alt=""style="width: 40%;">
-    </div>
-
-    <div class="logo">
-        <img src="images/logo.png" alt="">
-    </div>
-
-    <div class="jq-goTop">
-        <img class="jq-goTop-img" src="images/side button2.png" alt="">
-    </div>
-
-    <div class="banner">
-        <img class="bg" src="images/關於我們.webp" alt="">
-
-        <div class="menu-box">
-            <div class="menu-barb"> <a href="index.html" target="_blank"> <img src="images/首頁.png" alt=""></a></div>
-            <div class="menu-barb"><a href="qiyuan.html" target="_blank"> <img src="images/起源.png" alt=""></a></div>
-            <div class="menu-bar"> <a href="jietou.html" target="_blank"> <img src="images/街頭.png" alt=""></a></div>
-            <div class="menu-bar"> <a href="#"> <img src="images/關於我們.png" alt=""></a></div>
-
+        <!-- 落葉動畫層 -->
+        <div class="leaves-layer">
+            <img class="leaf leaf-1" src="images/無字Apng/葉.png" alt="">
+            <img class="leaf leaf-2" src="images/無字Apng/葉2.png" alt="">
+            <img class="leaf leaf-3" src="images/無字Apng/葉.png" alt="">
+            <img class="leaf leaf-4" src="images/無字Apng/葉2.png" alt="">
         </div>
-    </div>
+    </main>
 
-    <script src="js/jquery-3.6.0.min.js"></script>
-    <script src="js/jquery-3.6.1.min.js"></script>
-
-    <script>
-        $(".jq-goTop").click(function (e) {
-            e.preventDefault();
-            $("html,body").animate(
-                {
-                    scrollTop: 0,
-                },
-                600
-            );
-        });
-
-        $("#audio-01").click(function () {
-            var music = document.getElementById("music");
-            if (music.paused) {
-                music.play();
-                $("#music_btn").attr("src", "images/聲音按鈕-02.png");
-            } else {
-                music.pause();
-                $("#music_btn").attr("src", "images/聲音按鈕-01.png");
-            }
-        });
-
-        
-        
-    </script>
+    <script src="js/common.js"></script>
 </body>
 
 </html>

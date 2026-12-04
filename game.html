@@ -1,495 +1,350 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>遊戲</title>
+    <title>找碴挑戰中｜傳統移動小攤販</title>
+    <link rel="stylesheet" href="css/common.css">
     <style>
-        html,
         body {
-            width: 100%;
-            height: 100%;
-
-        }
-
-        #popWindow {
-            width: 1920px;
-            height: 1080px;
-            left: 0%;
-            top: 0%;
-            border: 2px red solid;
-            border-radius: 20px;
-            position: fixed;
-            z-index: 20;
-        }
-
-        #pop-img1 {
-            width: 80%;
-        }
-
-        #play-again {
-            position: absolute;
-            left: 32%;
-            top: 300px;
-            font-size: 24px;
-            z-index: 30;
-        }
-
-        #play-end {
-            position: absolute;
-            left: 42%;
-            top: 300px;
-            font-size: 24px;
-            z-index: 30;
-        }
-
-        .banner {
-            width: 100%;
-            height: 100%;
-            margin: auto;
-            position: relative;
-
-        }
-
-        .bg {
-            width: 100%;
-            height: auto;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: -999;
-        }
-
-        .logo {
-            width: 15%;
+            background: #231c15;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            position: absolute;
-
+            justify-content: center;
+            padding: 10px;
+            gap: 10px;
         }
 
-        .logo img {
-            width: 100%;
-        }
-
-        #booth1 {
-            width: 75px;
-            height: 75px;
-            top: 4%;
-            left: 85%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img1 {
-            width: 75%;
-            border: solid red;
-        }
-
-        #booth2 {
-            width: 57px;
-            height: 57px;
-            top: 38%;
-            left: 71%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img2 {
-            width: 80%;
-            border: solid red;
-        }
-
-        #booth3 {
-            width: 72px;
-            height: 72px;
-            top: 43.4%;
-            left: 84.5%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img3 {
-            width: 80%;
-            border: solid red;
-        }
-
-        #booth4 {
-            width: 72px;
-            height: 72px;
-            top: 63%;
-            left: 91%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img4 {
-            width: 80%;
-            border: solid red;
-        }
-
-        #booth5 {
-            width: 54px;
-            height: 84px;
-            top: 73.8%;
-            left: 88.15%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img5 {
-            width: 78.5%;
-            border: solid red;
-        }
-
-        #booth6 {
-            width: 45px;
-            height: 45px;
-            top: 89%;
-            left: 89.3%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img6 {
-            width: 78.5%;
-            border: solid red;
-        }
-
-        #booth7 {
-            width: 61px;
-            height: 44px;
-            top: 90%;
-            left: 54%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img7 {
-            width: 78.5%;
-            border: solid red;
-        }
-
-        #booth8 {
-            width: 44px;
-            height: 54px;
-            top: 90%;
-            left: 58.5%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img8 {
-            width: 78.5%;
-            border: solid red;
-        }
-
-        #booth9 {
-            width: 112px;
-            height: 42px;
-            top: 30%;
-            left: 83.5%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img9 {
-            width: 78.5%;
-            border: solid red;
-        }
-
-        #booth10 {
-            width: 46px;
-            height: 85px;
-            top: 34%;
-            left: 95%;
-            align-items: center;
-            position: absolute;
-            z-index: 10;
-        }
-
-        #booth-img10 {
-            width: 78.5%;
-            border: solid red;
-        }
-
-        #time {
-            width: 200px;
-            height: 50px;
-            left: 43%;
-            border: solid 3px beige;
-            background-color: aliceblue;
-            position: absolute;
-            text-align: center;
-        }
-
-        #audio-01 {
-            width: 100px;
-            height: 100px;
+        /* 頂部遊戲狀態列 */
+        .game-hud {
+            width: min(100%, calc((100vh - 84px) * 16 / 9));
             display: flex;
             align-items: center;
-            position: absolute;
-            left: 58%;
-            top: -25px;
-            z-index: 10;
-
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(255, 249, 238, 0.95);
+            border: 2px solid #e0b984;
+            border-radius: 12px;
+            padding: 8px 14px;
+            color: #4b2c13;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
         }
 
+        .hud-stats {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: clamp(13px, 1.4vw, 17px);
+            font-weight: 700;
+        }
+
+        .hud-highlight {
+            color: #c84b18;
+            font-size: 1.15em;
+        }
+
+        .hud-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hud-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 12px;
+            font-size: clamp(12px, 1.2vw, 14px);
+            font-weight: 700;
+            border: none;
+            border-radius: 999px;
+            background: #e9cfa6;
+            color: #4b2c13;
+            transition: background 0.2s ease;
+        }
+
+        .hud-btn:hover {
+            background: #dfb87f;
+        }
+
+        .hud-audio-btn {
+            width: 34px;
+            height: 34px;
+            padding: 4px;
+            border: none;
+            border-radius: 50%;
+            background: #f4e6cf;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hud-audio-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* 16:9 遊戲等比例舞台 */
+        .game-stage {
+            position: relative;
+            width: min(100%, calc((100vh - 84px) * 16 / 9));
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+            container-type: inline-size;
+        }
+
+        .game-stage .stage-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 10 個找碴熱區（完全百分比定位與縮放，維持一般游標防止滑鼠掃描作弊） */
+        .find-target {
+            position: absolute;
+            z-index: 10;
+            cursor: default;
+            padding: 0;
+            border: none;
+            background: transparent;
+            outline: none;
+        }
+
+        .find-target img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: clamp(2px, 0.25cqw, 4px) solid #e52d27;
+            border-radius: 4px;
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+        }
+
+        .find-target.is-found {
+            cursor: default;
+        }
+
+        .find-target.is-found img {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #target1  { left: 85.0%;  top: 3.5%;   width: 3.85%; height: 5.65%; } /* 飛鳥 */
+        #target2  { left: 70.85%; top: 32.5%;  width: 3.35%; height: 4.90%; } /* 阿伯手上的粽子 */
+        #target3  { left: 84.35%; top: 36.65%; width: 4.30%; height: 7.40%; } /* 綠色麻薯 */
+        #target4  { left: 90.85%; top: 52.95%; width: 3.80%; height: 6.40%; } /* 車尾排氣管 */
+        #target5  { left: 88.10%; top: 61.90%; width: 3.15%; height: 9.00%; } /* 挽臉師傅紅髮紅鬍 */
+        #target6  { left: 89.25%; top: 75.20%; width: 2.80%; height: 4.80%; } /* 挽臉顧客鬍渣 */
+        #target7  { left: 54.05%; top: 76.3%;  width: 3.40%; height: 4.40%; } /* 麥芽糖棒棒糖 */
+        #target8  { left: 58.55%; top: 76.05%; width: 2.50%; height: 5.30%; } /* 麥芽糖透明袋 */
+        #target9  { left: 83.25%; top: 25.45%; width: 6.90%; height: 4.60%; } /* 藍屋亮燈窗戶 */
+        #target10 { left: 95.0%;  top: 29.6%;  width: 2.40%; height: 6.94%; } /* 右側大樹 */
+
+        /* 時間到結束彈窗 */
+        .gameover-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .gameover-modal.is-open {
+            display: flex;
+        }
+
+        .gameover-box {
+            position: relative;
+            width: min(94vw, 900px);
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+            container-type: inline-size;
+        }
+
+        .gameover-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gameover-actions {
+            position: absolute;
+            left: 50%;
+            top: 62%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: clamp(10px, 2cqw, 24px);
+        }
+
+        .gameover-btn {
+            padding: clamp(7px, 1.2cqw, 14px) clamp(16px, 2.8cqw, 34px);
+            font-size: clamp(13px, 1.9cqw, 22px);
+            font-weight: 700;
+            border: 2px solid #fff5e1;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #f39c42, #d46b1a);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .gameover-btn.secondary {
+            background: rgba(255, 250, 240, 0.94);
+            color: #5a3416;
+        }
+
+        /* 手機直式小提示 */
+        .rotate-hint {
+            display: none;
+            color: #f4e6cf;
+            font-size: 13px;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 640px) and (orientation: portrait) {
+            .rotate-hint {
+                display: block;
+            }
+        }
     </style>
 </head>
 
 <body>
-    <a id="audio-01"><img src="images/聲音按鈕-01.png" style=" width: 50%;" id="music_btn"></a>
-    <audio id="music" src="sound/Index_Music091622.mp3" loop></audio>
-
-
-    <!-- <div class="logo">
-        <img src="images/logo.png" alt="">
-    </div> -->
-
-    <div class="banner">
-        <img class="bg" src="images/game/game.jpg" alt="">
-
-        <div id="time">
-            <div><span id="min">0</span> 分 <span id="sec">0</span> 秒</div>
-            <div id="objCount">還有 : <span id="objLeft">10</span> 個物件還沒找出來</div>
+    <header class="game-hud">
+        <div class="hud-stats">
+            <div>剩餘時間：<span id="min" class="hud-highlight">1</span> 分 <span id="sec" class="hud-highlight">30</span> 秒</div>
+            <div>還有 <span id="objLeft" class="hud-highlight">10</span> 個物件未找出</div>
         </div>
-
-        <div id="popWindow">
-            <img id="pop-img1" src="images/game/游戲結束.png">
-            <button id="play-again">再玩一次</button>
-            <button id="play-end">回到首頁</button>
+        <div class="hud-controls">
+            <button type="button" id="audioToggle" class="hud-audio-btn" aria-label="開啟背景音樂">
+                <img id="musicBtnImg" src="images/聲音按鈕-01.webp" alt="音樂開關">
+            </button>
+            <a class="hud-btn" href="index.html">回首頁</a>
         </div>
+    </header>
 
+    <audio id="bgMusic" src="sound/Index_Music091622.mp3" loop></audio>
+    <audio id="correctSfx" src="sound/correct.mp3" preload="auto"></audio>
 
-        <div id="booth1"> <img id="booth-img1" src="images/game/game-02.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
+    <main class="game-stage">
+        <img class="stage-bg" src="images/game/game.webp" alt="找碴遊戲底圖">
 
-        <div id="booth2"> <img id="booth-img2" src="images/game/game-05.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
+        <button type="button" id="target1"  class="find-target" aria-label="隱藏物件 1"><img src="images/game/game-02.webp" alt=""></button>
+        <button type="button" id="target2"  class="find-target" aria-label="隱藏物件 2"><img src="images/game/game-05.webp" alt=""></button>
+        <button type="button" id="target3"  class="find-target" aria-label="隱藏物件 3"><img src="images/game/game-06.webp" alt=""></button>
+        <button type="button" id="target4"  class="find-target" aria-label="隱藏物件 4"><img src="images/game/game-07.webp" alt=""></button>
+        <button type="button" id="target5"  class="find-target" aria-label="隱藏物件 5"><img src="images/game/game-08.webp" alt=""></button>
+        <button type="button" id="target6"  class="find-target" aria-label="隱藏物件 6"><img src="images/game/game-09.webp" alt=""></button>
+        <button type="button" id="target7"  class="find-target" aria-label="隱藏物件 7"><img src="images/game/game-01.webp" alt=""></button>
+        <button type="button" id="target8"  class="find-target" aria-label="隱藏物件 8"><img src="images/game/game-10.webp" alt=""></button>
+        <button type="button" id="target9"  class="find-target" aria-label="隱藏物件 9"><img src="images/game/game-03.webp" alt=""></button>
+        <button type="button" id="target10" class="find-target" aria-label="隱藏物件 10"><img src="images/game/game-04.webp" alt=""></button>
+    </main>
 
-        <div id="booth3"> <img id="booth-img3" src="images/game/game-06.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
+    <p class="rotate-hint">📱 建議橫放手機，找碴畫面會更大更清楚！</p>
 
-        <div id="booth4"> <img id="booth-img4" src="images/game/game-07.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
-
-        <div id="booth5"> <img id="booth-img5" src="images/game/game-08.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
-
-        <div id="booth6"> <img id="booth-img6" src="images/game/game-09.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
-
-        <div id="booth7"> <img id="booth-img7" src="images/game/game-01.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
-
-        <div id="booth8"> <img id="booth-img8" src="images/game/game-10.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
-
-        <div id="booth9"> <img id="booth-img9" src="images/game/game-03.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
-        </div>
-
-        <div id="booth10"> <img id="booth-img10" src="images/game/game-04.png" alt="">
-            <audio id="s1" src="sound/correct.mp3"></audio></a>
+    <!-- 時間到彈窗 -->
+    <div id="gameoverModal" class="gameover-modal" role="dialog" aria-modal="true" aria-label="遊戲結束">
+        <div class="gameover-box">
+            <img src="images/game/游戲結束.webp" alt="遊戲結束">
+            <div class="gameover-actions">
+                <button type="button" id="playAgainBtn" class="gameover-btn">再玩一次</button>
+                <button type="button" id="playEndBtn" class="gameover-btn secondary">回到首頁</button>
+            </div>
         </div>
     </div>
 
-    <script src="js/jquery-3.6.0.min.js"></script>
-    <script src="js/jquery-3.6.1.min.js"></script>
-
+    <script src="js/common.js"></script>
     <script>
-        $(function () {
-            $("#booth-img10").hide();
-            $("#booth10").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img10").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
+        (function () {
+            "use strict";
 
-        $(function () {
-            $("#booth-img9").hide();
-            $("#booth9").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img9").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
+            var TOTAL_SECONDS = 90;
+            var timeLeft = TOTAL_SECONDS;
+            var targets = document.querySelectorAll(".find-target");
+            var objLeft = targets.length;
+            var gameEnded = false;
 
-        $(function () {
-            $("#booth-img8").hide();
-            $("#booth8").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img8").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
+            var minEl = document.getElementById("min");
+            var secEl = document.getElementById("sec");
+            var objLeftEl = document.getElementById("objLeft");
+            var modal = document.getElementById("gameoverModal");
+            var sfx = document.getElementById("correctSfx");
 
-        $(function () {
-            $("#booth-img7").hide();
-            $("#booth7").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img7").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
+            function renderTime() {
+                var m = Math.floor(timeLeft / 60);
+                var s = timeLeft % 60;
+                minEl.textContent = m;
+                secEl.textContent = s < 10 ? "0" + s : s;
+            }
 
-        $(function () {
-            $("#booth-img6").hide();
-            $("#booth6").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img6").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
+            function playCorrectSound() {
+                if (!sfx) return;
+                sfx.currentTime = 0;
+                var p = sfx.play();
+                if (p && typeof p.catch === "function") p.catch(function () {});
+            }
 
-        $(function () {
-            $("#booth-img5").hide();
-            $("#booth5").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img5").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
+            renderTime();
+            objLeftEl.textContent = objLeft;
 
-        $(function () {
-            $("#booth-img4").hide();
-            $("#booth4").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img4").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
-
-        $(function () {
-            $("#booth-img3").hide();
-            $("#booth3").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img3").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
-
-        $(function () {
-            $("#booth-img2").hide();
-            $("#booth2").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img2").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
-
-        $(function () {
-            $("#booth-img1").hide();
-            $("#booth1").click(function () {
-                $("#s1")[0].play(-4000);
-                $("#booth-img1").show();
-                totalObject--;
-                $("#objLeft").html(totalObject);
-                if (totalObject <=0) location.href="game1.html";
-            });
-        });
-
-
-        $(function () {
-            $("#popWindow").hide();
-        });
-
-
-        var min = document.getElementById("min");
-        var sec = document.getElementById("sec");
-        var total = 90; //設定倒數90秒
-        var totalObject = 10;
-        var m = parseInt(total / 60);
-        var s = total - m * 60;
-        min.innerHTML = m;
-        sec.innerHTML = s;
-        var t = setInterval("countDown()", 1000);
-        function countDown() {
-            total--;
-            var m = parseInt(total / 60);
-            var s = total - m * 60;
-            min.innerHTML = m;
-            sec.innerHTML = s;
-            if (total < 10) { //進入倒數10秒
-                //倒數10秒要做的事寫在這裡
-                $("#objCount").css("color", "red");
-                if (total <= 0) { //時間到
-                    clearInterval(t);
-                    $("#popWindow").show();
-                    //在這裡加入時間結束後要做的事
+            var timer = setInterval(function () {
+                if (gameEnded) return;
+                timeLeft--;
+                renderTime();
+                if (timeLeft <= 0) {
+                    gameEnded = true;
+                    clearInterval(timer);
+                    modal.classList.add("is-open");
                 }
-            }
-        }
+            }, 1000);
 
-       
+            targets.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    // 防重複計分與時間到後點擊
+                    if (gameEnded || btn.classList.contains("is-found")) return;
 
-        $(function () {
-            $("#play-again").click(function () {
-                //$("#popWindow").hide();
-                //total = 3; //設定倒數120秒
-                //t = setInterval("countDown()", 1000);
-                location.href = "game.html";
-            })
-            $("#play-end").click(function () {
-                //$("#popWindow").hide();
-                location.href = "index.html";
-            })
-        })
+                    btn.classList.add("is-found");
+                    playCorrectSound();
+                    objLeft--;
+                    objLeftEl.textContent = objLeft;
 
-        $("#audio-01").click(function () {
-            var music = document.getElementById("music");
-            if (music.paused) {
-                music.play();
-                $("#music_btn").attr("src", "images/聲音按鈕-02.png");
-            } else {
-                music.pause();
-                $("#music_btn").attr("src", "images/聲音按鈕-01.png");
-            }
-        });
+                    if (objLeft <= 0) {
+                        gameEnded = true;
+                        clearInterval(timer);
+                        setTimeout(function () {
+                            window.location.href = "game1.html";
+                        }, 350);
+                    }
+                });
+            });
 
+            document.getElementById("playAgainBtn").addEventListener("click", function () {
+                window.location.href = "game.html";
+            });
+
+            document.getElementById("playEndBtn").addEventListener("click", function () {
+                window.location.href = "index.html";
+            });
+        })();
     </script>
-
-
-
-
 </body>
 
 </html>

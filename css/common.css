@@ -1,0 +1,553 @@
+/* ==========================================================================
+   共用響應式樣式 (common.css)
+   核心架構：等比例舞台容器 (.stage) + 響應式導覽與浮動工具 + 觸控友善互動
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #f4efe6;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   1. 等比例舞台容器 (.stage) — 徹底解決背景大圖與貼紙縮放跑位
+   ========================================================================== */
+.stage {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.stage-bg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.stage-item {
+    position: absolute;
+}
+
+.stage-anchor {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   2. 頂部 Logo 與響應式導覽列
+   ========================================================================== */
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 40;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: clamp(8px, 1.8vw, 28px) clamp(12px, 3vw, 48px) 0;
+    pointer-events: none;
+}
+
+.site-logo {
+    width: clamp(90px, 20%, 320px);
+    pointer-events: auto;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.site-logo:hover {
+    transform: scale(1.03);
+}
+
+.site-logo img {
+    width: 100%;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 1.5vw, 24px);
+    width: 62%;
+    padding-top: clamp(4px, 0.8vw, 14px);
+    padding-right: clamp(44px, 5vw, 72px);
+    pointer-events: auto;
+}
+
+.site-nav a {
+    display: block;
+    width: 22%;
+    max-width: 185px;
+    transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.site-nav a.nav-compact {
+    width: 19%;
+    max-width: 160px;
+}
+
+.site-nav a:hover {
+    transform: translateY(-3px) scale(1.04);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+}
+
+.site-nav a.is-active {
+    filter: drop-shadow(0 3px 6px rgba(180, 90, 20, 0.45));
+}
+
+.site-nav img {
+    width: 100%;
+}
+
+/* 手機版漢堡按鈕（桌面隱藏） */
+.nav-toggle {
+    display: none;
+    pointer-events: auto;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 75;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 250, 240, 0.92);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2.5px;
+    background: #5a3921;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle.is-open span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle.is-open span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+.mobile-nav-drawer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(34, 24, 16, 0.55);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.mobile-nav-drawer.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mobile-nav-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(76vw, 280px);
+    height: 100%;
+    background: #fdf8ef;
+    padding: 72px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.22);
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+}
+
+.mobile-nav-drawer.is-open .mobile-nav-panel {
+    transform: translateX(0);
+}
+
+.mobile-nav-panel a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #4d2f18;
+    background: #f5ebda;
+    transition: background 0.2s ease;
+}
+
+.mobile-nav-panel a.is-active,
+.mobile-nav-panel a:active {
+    background: #e9cfa6;
+}
+
+/* ==========================================================================
+   3. 右上角固定工具列（背景音樂 + 回到頂部）
+   ========================================================================== */
+.floating-tools {
+    position: fixed;
+    right: clamp(8px, 1.4vw, 20px);
+    top: clamp(10px, 1.8vw, 24px);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 14px);
+}
+
+.tool-btn {
+    width: clamp(36px, 3.8vw, 56px);
+    height: clamp(36px, 3.8vw, 56px);
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.22));
+}
+
+.tool-btn:hover {
+    transform: scale(1.08);
+}
+
+.tool-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tool-btn.go-top-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+}
+
+/* ==========================================================================
+   4. 右側滑出式攤位快捷索引 (.booth-drawer) — 還原原版透明底小攤車 + 掛繩木牌
+   ========================================================================== */
+.booth-drawer {
+    position: fixed;
+    right: 0;
+    top: 54%;
+    transform: translateY(-50%) translateX(64%);
+    z-index: 55;
+    width: min(clamp(120px, 13vw, 185px), calc(78vh * 204 / 500));
+    aspect-ratio: 204 / 500;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: auto;
+}
+
+.booth-drawer.is-open {
+    transform: translateY(-50%) translateX(-6px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .booth-drawer:hover {
+        transform: translateY(-50%) translateX(-6px);
+    }
+}
+
+.booth-drawer-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* 點擊上方小攤車車體可在手機/平板切換展開或收合 */
+.booth-drawer-toggle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 26%;
+    border: none;
+    background: transparent;
+    padding: 0;
+    z-index: 3;
+    cursor: pointer;
+}
+
+/* 9 塊透明底木牌沿著兩條繩子垂直懸掛 */
+.booth-drawer-body {
+    position: absolute;
+    top: 27%;
+    left: 14%;
+    width: 72%;
+    height: 71%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    z-index: 2;
+}
+
+.booth-drawer-link {
+    display: block;
+    width: 100%;
+    height: 10.2%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    will-change: transform;
+}
+
+.booth-drawer-link:hover,
+.booth-drawer-link:focus-visible {
+    transform: translateX(-8px) scale(1.08);
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+}
+
+/* ==========================================================================
+   5. 輕量響應式圖片輪播 (.rwd-slider) — 支援自動輪播、箭頭、觸控滑動與放大
+   ========================================================================== */
+.rwd-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: clamp(4px, 0.5cqw, 8px);
+    border: clamp(2px, 0.45cqw, 7px) solid #fcf9f9;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    background: #1a1a1a;
+    touch-action: pan-y;
+}
+
+.rwd-slider-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.rwd-slider-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.rwd-slider-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+.rwd-slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: clamp(20px, 2.2cqw, 34px);
+    height: clamp(20px, 2.2cqw, 34px);
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.48);
+    color: #fff;
+    font-size: clamp(11px, 1.2cqw, 18px);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.2s ease;
+}
+
+.rwd-slider-btn:hover {
+    background: rgba(0, 0, 0, 0.78);
+}
+
+.rwd-slider-prev {
+    left: clamp(4px, 0.6cqw, 10px);
+}
+
+.rwd-slider-next {
+    right: clamp(4px, 0.6cqw, 10px);
+}
+
+.rwd-slider-dots {
+    position: absolute;
+    bottom: clamp(4px, 0.5cqw, 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    gap: clamp(3px, 0.4cqw, 6px);
+}
+
+.rwd-slider-dot {
+    width: clamp(5px, 0.55cqw, 9px);
+    height: clamp(5px, 0.55cqw, 9px);
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.55);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rwd-slider-dot.is-active {
+    background: #fff;
+    transform: scale(1.25);
+}
+
+/* ==========================================================================
+   6. 響應式燈箱（YouTube 採訪影片 & 照片放大）
+   ========================================================================== */
+.media-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.media-modal.is-open {
+    display: flex;
+}
+
+.media-modal-box {
+    position: relative;
+    width: min(94vw, 920px);
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.media-modal-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    display: block;
+}
+
+.media-modal-img-box {
+    position: relative;
+    max-width: 94vw;
+    max-height: 88vh;
+}
+
+.media-modal-img-box img {
+    max-width: 94vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.media-modal-close {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    z-index: 105;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #222;
+    font-size: 26px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.media-modal-close:hover {
+    background: #fff;
+    transform: scale(1.06);
+}
+
+/* ==========================================================================
+   7. 手機版微調 (< 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+    .site-nav {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .mobile-nav-drawer {
+        display: block;
+    }
+
+    .site-logo {
+        margin-left: 46px;
+        width: 34%;
+    }
+
+    .booth-drawer {
+        width: min(115px, calc(72vh * 204 / 500));
+        transform: translateY(-50%) translateX(68%);
+    }
+}
