@@ -254,6 +254,7 @@
             '<iframe class="media-modal-video" ' +
             'src="https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&playsinline=1" ' +
             'title="' + (title || "採訪影片") + '" ' +
+            'referrerpolicy="strict-origin-when-cross-origin" ' +
             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
             'allowfullscreen></iframe></div>';
         modal.classList.add("is-open");
