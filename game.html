@@ -240,11 +240,11 @@
         </div>
     </header>
 
-    <audio id="bgMusic" src="sound/Index_Music091622.mp3" loop></audio>
+    <audio id="bgMusic" src="sound/Index_Music091622.mp3" loop preload="none"></audio>
     <audio id="correctSfx" src="sound/correct.mp3" preload="auto"></audio>
 
     <main class="game-stage">
-        <img class="stage-bg" src="images/game/game.webp" alt="找碴遊戲底圖">
+        <img class="stage-bg" fetchpriority="high" decoding="async" src="images/game/game.webp" alt="找碴遊戲底圖">
 
         <button type="button" id="target1"  class="find-target" aria-label="隱藏物件 1"><img src="images/game/game-02.webp" alt=""></button>
         <button type="button" id="target2"  class="find-target" aria-label="隱藏物件 2"><img src="images/game/game-05.webp" alt=""></button>

@@ -119,7 +119,7 @@
             <img src="images/side_button2.webp" alt="回到頂部">
         </button>
     </div>
-    <audio id="bgMusic" src="sound/Index_Music091622.mp3" loop></audio>
+    <audio id="bgMusic" src="sound/Index_Music091622.mp3" loop preload="none"></audio>
 
     <!-- 右側滑出式攤位快捷索引（原版小攤車透明底 + 掛繩木牌） -->
     <aside id="boothDrawer" class="booth-drawer" aria-label="攤位快速索引">
@@ -140,7 +140,7 @@
 
     <!-- 等比例舞台容器 -->
     <main class="stage">
-        <img class="stage-bg" src="images/檔口介紹.webp" alt="攤位介紹背景">
+        <img class="stage-bg" fetchpriority="high" decoding="async" src="images/檔口介紹.webp" alt="攤位介紹背景">
 
         <!-- 頂部 Logo 與導覽列 -->
         <header class="site-header">
@@ -167,10 +167,10 @@
         <div id="box9" class="stage-anchor" style="top: 78%;"></div> <!-- 麵包車 -->
 
         <!-- 裝飾浪花 -->
-        <div class="wave wave-c"><img src="images/無字Apng/A浪an.png" alt=""></div>
-        <div class="wave wave-c1"><img src="images/無字Apng/B浪an.png" alt=""></div>
-        <div class="wave wave-c5"><img src="images/無字Apng/B浪an.png" alt=""></div>
-        <div class="wave wave-c8"><img src="images/無字Apng/A浪an.png" alt=""></div>
+        <div class="wave wave-c"><img loading="lazy" decoding="async" src="images/無字Apng/A浪an.webp" alt=""></div>
+        <div class="wave wave-c1"><img loading="lazy" decoding="async" src="images/無字Apng/B浪an.webp" alt=""></div>
+        <div class="wave wave-c5"><img loading="lazy" decoding="async" src="images/無字Apng/B浪an.webp" alt=""></div>
+        <div class="wave wave-c8"><img loading="lazy" decoding="async" src="images/無字Apng/A浪an.webp" alt=""></div>
 
         <!-- 9 個採訪影片觸發按鈕（點擊開啟響應式 YouTube 燈箱） -->
         <button type="button" class="video-trigger vt-1" data-youtube-id="3k3BOlbQJgM" data-video-title="沙威馬採訪影片" aria-label="觀看沙威馬採訪影片">
